@@ -22,9 +22,9 @@ function TVSimulation() {
     const fetchData = async () => {
       try {
         const [qRes, sRes, setRes] = await Promise.all([
-          fetch('https://mahatme-backend.onrender.com/api/queue'),
-          fetch('https://mahatme-backend.onrender.com/api/schedules'),
-          fetch('https://mahatme-backend.onrender.com/api/settings')
+          fetch('https://medqueue-competition-build.onrender.com/api/queue'),
+          fetch('https://medqueue-competition-build.onrender.com/api/schedules'),
+          fetch('https://medqueue-competition-build.onrender.com/api/settings')
         ]);
         if (qRes.ok) setQueue(await qRes.json());
         if (sRes.ok) setSchedules(await sRes.json());

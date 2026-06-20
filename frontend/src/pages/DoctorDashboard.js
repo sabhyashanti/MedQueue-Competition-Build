@@ -28,8 +28,8 @@ function DoctorDashboard() {
   const fetchMyData = async () => {
     try {
       const [queueRes, histRes] = await Promise.all([
-        fetch('https://mahatme-backend.onrender.com/api/queue'),
-        fetch('https://mahatme-backend.onrender.com/api/patients/history')
+        fetch('https://medqueue-competition-build.onrender.com/api/queue'),
+        fetch('https://medqueue-competition-build.onrender.com/api/patients/history')
       ]);
       
       if (queueRes.ok) setActiveQueue(await queueRes.json());
@@ -47,7 +47,7 @@ function DoctorDashboard() {
   // --- CALL NEXT PATIENT ---
   const handleCallNext = async () => {
     try {
-      const response = await fetch('https://mahatme-backend.onrender.com/api/patients/next', {
+      const response = await fetch('https://medqueue-competition-build.onrender.com/api/patients/next', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ department: userDepartment, doctor_name: userName })
@@ -65,7 +65,7 @@ function DoctorDashboard() {
   // --- SKIP PATIENT (If they didn't show up when called) ---
   const handleSkipPatient = async (patientId) => {
     try {
-      await fetch(`https://mahatme-backend.onrender.com/api/patients/skip/${patientId}`, { method: 'PUT' });
+      await fetch(`https://medqueue-competition-build.onrender.com/api/patients/skip/${patientId}`, { method: 'PUT' });
       await handleCallNext(); // Automatically call the next person
     } catch (error) {
       alert("Error skipping patient.");

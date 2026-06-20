@@ -16,7 +16,7 @@ function Login() {
     
     try {
       // Pointing to your live Render backend
-      const response = await fetch('https://mahatme-backend.onrender.com/api/request-otp', {
+      const response = await fetch('https://medqueue-competition-build.onrender.com/api/request-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -42,7 +42,7 @@ function Login() {
     
     try {
       // Pointing to your live Render backend
-      const response = await fetch('https://mahatme-backend.onrender.com/api/verify-otp', {
+      const response = await fetch('https://medqueue-competition-build.onrender.com/api/verify-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp }),

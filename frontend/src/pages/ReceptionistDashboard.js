@@ -29,9 +29,9 @@ function ReceptionistDashboard() {
   const fetchData = async () => {
     try {
       const [docRes, queueRes, histRes] = await Promise.all([
-        fetch('https://mahatme-backend.onrender.com/api/doctors'),
-        fetch('https://mahatme-backend.onrender.com/api/queue'),
-        fetch('https://mahatme-backend.onrender.com/api/patients/history')
+        fetch('https://medqueue-competition-build.onrender.com/api/doctors'),
+        fetch('https://medqueue-competition-build.onrender.com/api/queue'),
+        fetch('https://medqueue-competition-build.onrender.com/api/patients/history')
       ]);
       if (docRes.ok) setDoctors(await docRes.json());
       if (queueRes.ok) setActiveQueue(await queueRes.json());
@@ -55,7 +55,7 @@ function ReceptionistDashboard() {
     if (!validateForm()) return;
 
     const token = `${patientForm.department.replace('-', '')}-${Math.floor(100 + Math.random() * 900)}`;
-    const response = await fetch('https://mahatme-backend.onrender.com/api/patients', {
+    const response = await fetch('https://medqueue-competition-build.onrender.com/api/patients', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...patientForm, token })
@@ -70,7 +70,7 @@ function ReceptionistDashboard() {
 
   // Move Appointment to Active Queue
   const activatePatient = async (id) => {
-    await fetch(`https://mahatme-backend.onrender.com/api/patients/activate/${id}`, { method: 'PATCH' });
+    await fetch(`https://medqueue-competition-build.onrender.com/api/patients/activate/${id}`, { method: 'PATCH' });
     alert("Patient moved to the Active Queue!");
     fetchData();
   };
@@ -78,14 +78,14 @@ function ReceptionistDashboard() {
   // --- NEW: Delete Appointment (No-Show) ---
   const handleDeletePatient = async (id) => {
     if (window.confirm("Are you sure you want to completely delete this appointment? This cannot be undone.")) {
-      await fetch(`https://mahatme-backend.onrender.com/api/patients/${id}`, { method: 'DELETE' });
+      await fetch(`https://medqueue-competition-build.onrender.com/api/patients/${id}`, { method: 'DELETE' });
       fetchData();
     }
   };
 
   // Call Next Patient for a Department
   const handleReceptionistCallNext = async (department) => {
-    const res = await fetch('https://mahatme-backend.onrender.com/api/patients/next', {
+    const res = await fetch('https://medqueue-competition-build.onrender.com/api/patients/next', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ department })
@@ -98,7 +98,7 @@ function ReceptionistDashboard() {
   const handleSkipPatient = async (patientId, department) => {
     try {
       // 1. Tell the backend to bump them down the line
-      await fetch(`https://mahatme-backend.onrender.com/api/patients/skip/${patientId}`, { method: 'PUT' });
+      await fetch(`https://medqueue-competition-build.onrender.com/api/patients/skip/${patientId}`, { method: 'PUT' });
       // 2. Immediately call the ACTUAL next person in line
       await handleReceptionistCallNext(department);
     } catch (error) {

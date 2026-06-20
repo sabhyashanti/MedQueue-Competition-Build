@@ -39,10 +39,10 @@ function AdminDashboard() {
   const fetchData = async () => {
     try {
       const urls = [
-        'https://mahatme-backend.onrender.com/api/queue',
-        'https://mahatme-backend.onrender.com/api/settings',
-        'https://mahatme-backend.onrender.com/api/media',
-        'https://mahatme-backend.onrender.com/api/schedules'
+        'https://medqueue-competition-build.onrender.com/api/queue',
+        'https://medqueue-competition-build.onrender.com/api/settings',
+        'https://medqueue-competition-build.onrender.com/api/media',
+        'https://medqueue-competition-build.onrender.com/api/schedules'
       ];
       const [qRes, tvRes, mediaRes, schedRes] = await Promise.all(urls.map(url => fetch(url)));
       
@@ -117,7 +117,7 @@ function AdminDashboard() {
   const handleSaveMedia = async (e) => {
     e.preventDefault();
     try {
-      await fetch('https://mahatme-backend.onrender.com/api/media', {
+      await fetch('https://medqueue-competition-build.onrender.com/api/media', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newMedia)
@@ -136,7 +136,7 @@ function AdminDashboard() {
   const handleCreateSchedule = async (e) => {
     e.preventDefault();
     try {
-      await fetch('https://mahatme-backend.onrender.com/api/schedules', {
+      await fetch('https://medqueue-competition-build.onrender.com/api/schedules', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newSchedule)
@@ -150,7 +150,7 @@ function AdminDashboard() {
 
   const handleDeleteSchedule = async (id) => {
     if(window.confirm('Remove this schedule?')) {
-      await fetch(`https://mahatme-backend.onrender.com/api/schedules/${id}`, { method: 'DELETE' });
+      await fetch(`https://medqueue-competition-build.onrender.com/api/schedules/${id}`, { method: 'DELETE' });
       fetchData();
     }
   };
@@ -161,7 +161,7 @@ function AdminDashboard() {
   const handleAdminSignup = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('https://mahatme-backend.onrender.com/api/signup', {
+      const response = await fetch('https://medqueue-competition-build.onrender.com/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newUser),
@@ -177,7 +177,7 @@ function AdminDashboard() {
   const handleCMSUpload = async (e) => {
     e.preventDefault();
     try {
-      await fetch('https://mahatme-backend.onrender.com/api/settings', {
+      await fetch('https://medqueue-competition-build.onrender.com/api/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tv_id: cmsInput.targetTV, announcement: cmsInput.text, is_emergency: false })
@@ -191,7 +191,7 @@ function AdminDashboard() {
   const handleEmergencyTrigger = async (e) => {
     e.preventDefault();
     try {
-      await fetch('https://mahatme-backend.onrender.com/api/settings', {
+      await fetch('https://medqueue-competition-build.onrender.com/api/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tv_id: 'all', is_emergency: true, emergency_text: emergencyInput })
@@ -203,7 +203,7 @@ function AdminDashboard() {
 
   const clearEmergency = async () => {
     try {
-      await fetch('https://mahatme-backend.onrender.com/api/settings', {
+      await fetch('https://medqueue-competition-build.onrender.com/api/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tv_id: 'all', is_emergency: false })
