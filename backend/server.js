@@ -60,35 +60,33 @@ app.get('/api/doctors', async (req, res) => {
   } catch (err) { res.status(500).json({ error: 'Failed to fetch doctors' }); }
 });
 
-// --- REQUEST OTP ---
+// ==========================================
+// --- REQUEST OTP (COMPETITION DEMO MODE) ---
+// ==========================================
 app.post('/api/request-otp', async (req, res) => {
   const { email } = req.body;
   try {
     const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
-    
     if (result.rows.length === 0) return res.status(400).json({ error: 'Email not registered in the system.' });
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    // 🔥 DEMO BYPASS: Hardcode a universal OTP for the judges so it never fails.
+    const otp = "123456"; 
+    
+    // Save it to memory just like the real system
     otpStore.set(email, { otp, expires: Date.now() + 300000 }); 
 
-    console.log(`\n🔑 OTP for ${email}: ${otp}\n`);
+    console.log(`\n🔑 [DEMO MODE] OTP for ${email} set to: 123456\n`);
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: 'Mahatme Hospital - Your Login OTP',
-      html: `<h2>Secure System Access</h2>
-             <p>Your authentication code is: <b style="font-size: 24px; color: #0056b3; letter-spacing: 3px;">${otp}</b></p>
-             <p>This code expires in 5 minutes.</p>`
+    // Instantly respond without trying to send an email (avoids Render timeouts)
+    return res.json({ 
+      message: 'DEMO MODE ACTIVE: Please use OTP 123456 to log in.' 
     });
 
-    res.json({ message: 'OTP sent successfully to your email!' });
   } catch (err) {
-    console.error("OTP Error:", err);
-    res.status(500).json({ error: 'Server error sending email. Check backend terminal for code.' });
+    console.error(err);
+    res.status(500).json({ error: 'Database error while requesting OTP.' });
   }
 });
-
 // --- VERIFY OTP ---
 app.post('/api/verify-otp', async (req, res) => {
   const { email, otp } = req.body;
