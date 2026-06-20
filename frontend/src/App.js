@@ -7,20 +7,44 @@ import AdminDashboard from './pages/AdminDashboard';
 import ReceptionistDashboard from './pages/ReceptionistDashboard';
 import DoctorDashboard from './pages/DoctorDashboard';
 import TVSimulation from './display/TVSimulation';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   return (
     <Router>
       <Routes>
-        {/* Entry Level */}
+        {/* Entry Level (Public) */}
         <Route path="/" element={<Login />} />
         
-        {/* Secure Zones */}
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/receptionist" element={<ReceptionistDashboard />} />
-        <Route path="/doctor" element={<DoctorDashboard />} />
+        {/* Secure Zones (Locked with ProtectedRoute) */}
+        <Route 
+          path="/admin" 
+          element={
+            <ProtectedRoute allowedRole="admin">
+              <AdminDashboard />
+            </ProtectedRoute>
+          } 
+        />
         
-        {/* Physical Output Simulation */}
+        <Route 
+          path="/receptionist" 
+          element={
+            <ProtectedRoute allowedRole="receptionist">
+              <ReceptionistDashboard />
+            </ProtectedRoute>
+          } 
+        />
+        
+        <Route 
+          path="/doctor" 
+          element={
+            <ProtectedRoute allowedRole="doctor">
+              <DoctorDashboard />
+            </ProtectedRoute>
+          } 
+        />
+        
+        {/* Physical Output Simulation (Public so TVs can access it without logging in) */}
         <Route path="/display/:tvId" element={<TVSimulation />} />
       </Routes>
     </Router>
